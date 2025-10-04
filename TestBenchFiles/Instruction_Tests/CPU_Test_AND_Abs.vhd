@@ -162,6 +162,17 @@ begin
 		Clock_Test	<= '1';
 		wait for 10 ns;
 
+		report "Step 5 of AND Abs: Load A Register with result";
+		report "One more cycle to allow result to appear in A Reg";
+
+		Clock_Test	<= '0';
+		wait for 10 ns;
+		Clock_Test	<= '1';
+		wait for 10 ns;
+
+		report "Running tests for Loading A Register with value 00110100 (35 AND 36 = 34)";
+		assert A_Reg_External_Output_Test = "00110100"	report "Test: A_Reg_External_Output_Test should equal 00110100 (35 AND 36 = 34)" severity error;
+
 		wait;
 
 	end process stimulus_proc;
@@ -179,9 +190,9 @@ begin
 		-- now give AND instruction with value of second operand
 		elsif Memory_Read_Enable_Test = '1' and Memory_Address_High_Test = "00000000" and Memory_Address_Low_Test = "00000010" then
 			Memory_Data_In_Test <= "10001000"; -- AND &
-		elsif Memory_Read_Enable_Test = '1' and Memory_Address_High_Test = "00000000"  and Memory_Address_Low_Test = "00000001" then
+		elsif Memory_Read_Enable_Test = '1' and Memory_Address_High_Test = "00000000"  and Memory_Address_Low_Test = "00000011" then
 			Memory_Data_In_Test <= "00000001"; -- High byte of Hex Value &0100
-		elsif Memory_Read_Enable_Test = '1' and Memory_Address_High_Test = "00000000" and Memory_Address_Low_Test = "00000010" then
+		elsif Memory_Read_Enable_Test = '1' and Memory_Address_High_Test = "00000000" and Memory_Address_Low_Test = "00000100" then
 			Memory_Data_In_Test <= "00000000"; -- Low byte of Hex Value &0100
 		-- then simulate responses from memory location &0100. (use LDA Abs as example!)
 		elsif Memory_Read_Enable_Test = '1' and Memory_Address_High_Test = "00000001" and Memory_Address_Low_Test = "00000000" then
