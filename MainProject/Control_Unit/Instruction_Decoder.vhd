@@ -315,6 +315,7 @@ begin
 		Internal_ALU_Abs_Step_3 or
 		Internal_ALU_Abs_Step_5;
 
+	--************** Set Control Signals based on Current Step **************--
 	PC_Low_Output_Enable	<=
 		Internal_Step_1_Fetch_Instruction or
 		Internal_LD_Reg_Immediate_Step_1_LDA or
