@@ -2,16 +2,40 @@ echo "===================================="
 echo "Running Generic Utils Test Collection"
 echo "===================================="
 
-vsim work.two_to_one_mux_test
-run -all
-quit -sim
+set tests {
+    two_to_one_mux_test
+    two_to_one_byte_mux_test
+    three_bit_decoder_test
+}
 
-vsim work.two_to_one_byte_mux_test
-run -all
-quit -sim
+set broken 0
 
-vsim work.three_bit_decoder_test
-run -all
-quit -sim
+foreach test $tests {
+    puts "Running: $test"
 
-echo "Finished!!!"
+    vsim work.$test
+
+    # Set this AFTER vsim
+    set BreakOnAssertion 2
+
+    # Stop the test collection if an assertion breaks
+    onbreak {
+        set broken 1
+        resume
+    }
+    run -all
+    quit -sim
+
+    if {$broken} {
+        puts "TEST FAILED: $test"
+        break
+    }
+}
+
+if {!$broken} {
+    puts "ALL TESTS PASSED"
+}
+
+echo "===================================="
+echo "Finished"
+echo "===================================="
