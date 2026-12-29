@@ -78,7 +78,7 @@ begin
 	report "Running Tests for NOT Component - opcode 010";
 
         opcode_test	<= "010";
-	input_1_test	<= "11010110";
+	input_2_test	<= "11010110";
         wait for 10 ns;
 
 	assert output_test = "00101001" 	report "Test 1: output_test should equal 00101001" severity error;
@@ -99,7 +99,7 @@ begin
 	report "Running Tests for SHR Component - opcode 100";
 
         opcode_test	<= "100";
-	input_1_test	<= "11010110";
+	input_2_test	<= "11010110";
         wait for 10 ns;
 
 	assert output_test = "01101011"		report "Test 1: output_test should equal 01101011" severity error;
@@ -109,7 +109,7 @@ begin
 	report "Running Tests for SHL Component - opcode 101";
 
         opcode_test	<= "101";
-	input_1_test	<= "11010110";
+	input_2_test	<= "11010110";
         wait for 10 ns;
 
 	assert output_test = "10101100"		report "Test 1: output_test should equal 10101100" severity error;
