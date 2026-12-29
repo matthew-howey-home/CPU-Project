@@ -49,14 +49,12 @@ begin
 	report "Running Tests for Eight Bit Tristate Buffer Component";
 
 	-- Set UUT2 to not enabled so we can test UUT1 in isolation
-	-- note enable is active low, so 1 means not enabled
-	enable_2_test	<= '1';
+	enable_2_test	<= '0';
 
 
 	-- Test case 1 (for UUT1 only)
         input_1_test	<= "00101011";
-	-- enable is active low, so 0 means enable
-        enable_1_test	<= '0';
+        enable_1_test	<= '1';
         wait for 10 ns;
 	
 	report "Running Test case 1";
@@ -64,8 +62,7 @@ begin
 
 	-- Test case 2 (for UUT2 only)
         input_1_test	<= "00101011";
-	-- enable is active low, so 1 means do not enable
-        enable_1_test	<= '1';
+        enable_1_test	<= '0';
         wait for 10 ns;
 	
 	report "Running Test case 2";
@@ -78,11 +75,11 @@ begin
 
 	-- Set UUT1 to enable
 	input_1_test	<= "11110000";
-        enable_1_test	<= '0';
+        enable_1_test	<= '1';
 
 	-- Set UUT2 to not enabled
 	input_2_test	<= "00001111";
-        enable_2_test	<= '1';
+        enable_2_test	<= '0';
         wait for 10 ns;
 
 	-- Only UUT1 output should be visible
@@ -93,11 +90,11 @@ begin
 
 	-- Set UUT1 to not enabled
 	input_1_test	<= "11110000";
-        enable_1_test	<= '1';
+        enable_1_test	<= '0';
 
 	-- Set UUT2 to enabled
 	input_2_test	<= "00001111";
-        enable_2_test	<= '0';
+        enable_2_test	<= '1';
         wait for 10 ns;
 
 	-- Only UUT2 output should be visible
