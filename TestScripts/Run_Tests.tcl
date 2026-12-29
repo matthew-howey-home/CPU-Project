@@ -1,6 +1,6 @@
 
 proc run_tests {tests} {
-    set broken 0
+    set ::broken 0
 
     foreach test $tests {
         puts "Running: $test"
@@ -11,20 +11,20 @@ proc run_tests {tests} {
         set BreakOnAssertion 2
 
         onbreak {
-            set broken 1
+            set ::broken 1
             resume
         }
 
         run -all
         quit -sim
 
-        if {$broken} {
+        if {$::broken} {
             puts "TEST FAILED: $test"
             break
         }
     }
 
-    if {!$broken} {
+    if {!$::broken} {
         puts "ALL TESTS PASSED"
     }
 }
