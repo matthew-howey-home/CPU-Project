@@ -49,8 +49,7 @@ begin
 	report "Running Tests for One Bit Tristate Buffer Component";
 
 	-- Set UUT2 to not enabled so we can test UUT1 in isolation
-	-- note enable is active low, so 1 means not enabled
-	enable_test_buffer2 <= '1';
+	enable_test_buffer2 <= '0';
 
 	-- Test two tri state buffers at the same time
 
@@ -58,11 +57,11 @@ begin
 
 	-- Set UUT1 to enable
 	input_test_buffer1	<= '1';
-        enable_test_buffer1	<= '0';
+        enable_test_buffer1	<= '1';
 
 	-- Set UUT2 to not enabled
 	input_test_buffer2	<= '0';
-        enable_test_buffer2	<= '1';
+        enable_test_buffer2	<= '0';
         wait for 10 ns;
 
 	-- Only UUT1 output should be visible
@@ -73,11 +72,11 @@ begin
 
 	-- Set UUT1 to not enabled
 	input_test_buffer1	<= '1';
-        enable_test_buffer1	<= '1';
+        enable_test_buffer1	<= '0';
 
 	-- Set UUT2 to enabled
 	input_test_buffer2	<= '0';
-        enable_test_buffer2	<= '0';
+        enable_test_buffer2	<= '1';
         wait for 10 ns;
 
 	-- Only UUT2 output should be visible
