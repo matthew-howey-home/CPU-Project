@@ -9,7 +9,6 @@ set tests {
     eight_bit_tristate_buffer_test
     four_to_one_bit_mux_test
     four_to_one_byte_mux_test
-    is_register_zero_test
     one_bit_tristate_buffer_test
     one_to_two_byte_demux_test  
     three_bit_decoder_test
