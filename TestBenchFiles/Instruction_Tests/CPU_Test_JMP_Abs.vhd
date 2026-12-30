@@ -41,7 +41,7 @@ architecture Behavioral of CPU_Test_JMP_Abs is
 
 
 begin
-   -- Instantiate the three_bit_decoder module
+   -- Instantiate the CPU module
     UUT: CPU
         port map (
             	Clock			=> Clock_Test,
