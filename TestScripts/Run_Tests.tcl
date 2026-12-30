@@ -19,7 +19,7 @@ proc run_tests {tests} {
         quit -sim
 
         if {$::broken} {
-            puts "TEST FAILED: $test"
+            error "TEST FAILED: $test"
             break
         }
     }

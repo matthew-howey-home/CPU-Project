@@ -18,7 +18,11 @@ foreach script $scripts {
     echo "Running $script"
     echo "=================================="
 
-    source [file join $project_dir TestScripts $script.tcl]
+    if {[catch {source [file join $project_dir TestScripts $script.tcl]} error_message]} {
+        echo "\nERROR: $script failed!"
+        echo "Error message: $error_message"
+        return -code error $error_message
+    }
 
     echo "Finished $script"
 }
