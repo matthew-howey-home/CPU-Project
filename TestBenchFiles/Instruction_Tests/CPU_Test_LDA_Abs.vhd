@@ -40,18 +40,18 @@ architecture Behavioral of CPU_Test_LDA_Abs is
 
 
 begin
-   -- Instantiate the three_bit_decoder module
+   -- Instantiate the CPU module
     UUT: CPU
         port map (
+		-- Map inputs to test signals
             	Clock			=> Clock_Test,
 		Slow_Clock		=> '1', -- always set to 1 for test purposes
 		Reset			=> Reset_Test,
 		Memory_Data_In		=> Memory_Data_In_Test,
-		
+		-- Map outputs to test signals		
 		Memory_Address_Low	=> Memory_Address_Low_Test,
 		Memory_Address_High	=> Memory_Address_High_Test,
 		Memory_Read_Enable 	=> Memory_Read_Enable_Test,
-
 		A_Reg_External_Output => A_Reg_External_Output_Test
         );
 
