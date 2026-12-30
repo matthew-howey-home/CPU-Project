@@ -1,6 +1,6 @@
-echo "===================================="
-echo "Running ALU Utils Test Collection"
-echo "===================================="
+echo "==========================="
+echo "Running ALU Test Collection"
+echo "==========================="
 
 set project_dir [file normalize [file join [pwd] .. VHDLProjectFiles CPUProject]]
 source [file join $project_dir TestScripts Run_Tests.tcl]

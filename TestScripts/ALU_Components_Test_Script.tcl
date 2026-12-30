@@ -1,5 +1,3 @@
-
-
 echo "======================================"
 echo "Running ALU Components Test Collection"
 echo "======================================"
