@@ -32,6 +32,9 @@ architecture Behavioral of ALU_Interface_Test is
 		Control_Clear_Carry			: in std_logic;
 		Control_Clear_Zero			: in std_logic;
 
+		Control_Set_Carry			: in std_logic;
+		Control_Set_Zero			: in std_logic;
+
 		-- Final Outputs
 		Output_Final				: out std_logic_vector(7 downto 0);
 		Output_From_Carry_Flag			: out std_logic;
@@ -57,6 +60,8 @@ architecture Behavioral of ALU_Interface_Test is
 	-- Other Control Signals
 	signal Control_Clear_Carry_Test			: std_logic;
 	signal Control_Clear_Zero_Test			: std_logic;
+	signal Control_Set_Carry_Test			: std_logic;
+	signal Control_Set_Zero_Test			: std_logic;
 
 	-- Final Outputs
 	signal Output_Final_Test			: std_logic_vector(7 downto 0);
@@ -91,6 +96,8 @@ begin
 		-- Other Control Signals
 		Control_Clear_Carry			=> Control_Clear_Carry_Test,
 		Control_Clear_Zero			=> Control_Clear_Zero_Test,
+		Control_Set_Carry			=> Control_Set_Carry_Test,
+		Control_Set_Zero			=> Control_Set_Zero_Test,
 
 		-- Final Outputs
 		Output_Final				=> Output_Final_Test,
@@ -110,6 +117,8 @@ begin
 	-- Set controls to zero
 	Control_Clear_Carry_Test	<= '0';
 	Control_Clear_Zero_Test 	<= '0';
+	Control_Set_Carry_Test		<= '0';
+	Control_Set_Zero_Test		<= '0';
 
 	-- ################## Operation 1 - ##################
 

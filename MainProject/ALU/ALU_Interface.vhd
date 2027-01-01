@@ -23,9 +23,11 @@ entity  ALU_Interface is
 	Enable_Output_Final			: in std_logic;
 	
 	-- Other Control Signals
-
 	Control_Clear_Carry			: in std_logic;
 	Control_Clear_Zero			: in std_logic;
+
+	Control_Set_Carry			: in std_logic;
+	Control_Set_Zero			: in std_logic;
 
 	-- Final Outputs
 	Output_Final				: out std_logic_vector(7 downto 0);
@@ -61,8 +63,11 @@ architecture Behavioral of ALU_Interface is
         	);
 	
 	-- carry flag is set by the result of an operation (Internal_Carry_Out_From_Op)
-	-- but if the Control_Clear_Carry bit is set, this overrides it and sets the carry flag to zero. 
-	Internal_Input_To_Carry_Flag <= (not Control_Clear_Carry) and Internal_Carry_Out_From_Op;
+	-- but if the Control_Clear_Carry bit is set, this overrides the operation result and sets the carry flag to zero,
+	-- or if the Control_Set_Carry bit is set, this overrides the operation result and sets the carry flag to one
+	Internal_Input_To_Carry_Flag <=
+    		(not Control_Clear_Carry) and
+    		(Control_Set_Carry or Internal_Carry_Out_From_Op);
 
 	Carry_Flag		: entity work.Edge_Triggered_Flip_Flop_RTL
 		port map (
@@ -104,8 +109,11 @@ architecture Behavioral of ALU_Interface is
 		);
 
 	-- zero flag is set by the result of an operation followed by check (Internal_Output_From_Zero_Check)
-	-- but if the Control_Clear_Zero bit is set, this overrides it and sets the zero flag to zero. 
-	Internal_Input_To_Zero_Flag <= (not Control_Clear_Zero) and Internal_Output_From_Zero_Check;
+	-- but if the Control_Clear_Zero bit is set, this overrides the operation result and sets the zero flag to zero,
+	-- or if the Control_Set_Zero bit is set,  this overrides the operation result and sets the zero flag to one
+	Internal_Input_To_Zero_Flag <=
+		(not Control_Clear_Zero) and 
+		(Control_Set_Zero or Internal_Output_From_Zero_Check);
 
 	Zero_Flag			: entity work.Edge_Triggered_Flip_Flop_RTL
 		port map (
