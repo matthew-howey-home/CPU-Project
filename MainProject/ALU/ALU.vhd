@@ -8,11 +8,9 @@ entity  ALU is
 	input_1		: in  std_logic_vector(7 downto 0);
         input_2		: in  std_logic_vector(7 downto 0);
 	carry_in	: in std_logic;
-	negative_in	: in std_logic;
 
         output		: out std_logic_vector(7 downto 0);
-	carry_out	: out std_logic;
-	negative_out	: out std_logic
+	carry_out	: out std_logic
     );
 end entity  ALU;
 
@@ -34,11 +32,9 @@ architecture Behavioral of ALU is
 	signal shr_output:		std_logic_vector(7 downto 0);
 	signal shl_output:		std_logic_vector(7 downto 0);
 	signal add_output:		std_logic_vector(7 downto 0);
-	signal add_carry_out:		std_logic;
 	signal sub_output:		std_logic_vector(7 downto 0);
-	signal sub_negative_out:	std_logic;
+	signal internal_carry_out:	std_logic;
 
-	
 begin
 	decoder: entity  work.three_bit_decoder
         	port map (
@@ -76,13 +72,6 @@ begin
 			output	=> carry_out
 		);
 
-	and_one_bit_tristate_negative_out: entity  work.One_Bit_Tristate_Buffer  
-		port map (
-			input	=> '0',
-			enable	=> control_0,
-			output	=> negative_out
-		);
-
 	-- OR connections (opcode 1) --------------------
 
 	or_component: entity  work.OR_Component
@@ -106,13 +95,6 @@ begin
 			output	=> carry_out
 		);
 
-	or_and_one_bit_tristate_negative_out: entity  work.One_Bit_Tristate_Buffer  
-		port map (
-			input	=> '0',
-			enable	=> control_1,
-			output	=> negative_out
-		);
-
 	-- NOT connections (opcode 2) --------------------
 
 	not_component: entity work.NOT_Component
@@ -133,13 +115,6 @@ begin
 			input	=> '0',
 			enable	=> control_2,
 			output	=> carry_out
-		);
-
-	not_one_bit_tristate_negative_out: entity  work.One_Bit_Tristate_Buffer  
-		port map (
-			input	=> '0',
-			enable	=> control_2,
-			output	=> negative_out
 		);
 
 	-- XOR connections (opcode 3) --------------------
@@ -165,13 +140,6 @@ begin
 			output	=> carry_out
 		);
 
-	xor_one_bit_tristate_negative_out: entity  work.One_Bit_Tristate_Buffer  
-		port map (
-			input	=> '0',
-			enable	=> control_3,
-			output	=> negative_out
-		);
-
 	-- SHR connections (opcode 4) --------------------
 
 	shr_component: entity  work.SHR_Component
@@ -192,13 +160,6 @@ begin
 			input	=> '0',
 			enable	=> control_4,
 			output	=> carry_out
-		);
-
-	shr_one_bit_tristate_negative_out: entity  work.One_Bit_Tristate_Buffer  
-		port map (
-			input	=> '0',
-			enable	=> control_4,
-			output	=> negative_out
 		);
 
 	-- SHL connections (opcode 5) --------------------
@@ -223,13 +184,6 @@ begin
 			output	=> carry_out
 		);
 
-	shl_one_bit_tristate_negative_out: entity  work.One_Bit_Tristate_Buffer  
-		port map (
-			input	=> '0',
-			enable	=> control_5,
-			output	=> negative_out
-		);
-
 	-- ADD connections (opcode 6) --------------------
 
 	add_component: entity  work.ADD_Component
@@ -238,7 +192,7 @@ begin
 			input_1		=> input_1,
 			input_2		=> input_2,
 			output		=> add_output,
-			carry_out	=> add_carry_out
+			carry_out	=> internal_carry_out
 		);
 
 	add_tristate: entity  work.Eight_Bit_Tristate_Buffer 
@@ -250,27 +204,20 @@ begin
 
 	add_one_bit_tristate_carry_out: entity  work.One_Bit_Tristate_Buffer  
 		port map (
-			input	=> add_carry_out,
+			input	=> internal_carry_out,
 			enable	=> control_6,
 			output	=> carry_out
 		);
 
-	add_one_bit_tristate_negative_out: entity  work.One_Bit_Tristate_Buffer  
-		port map (
-			input	=> '0',
-			enable	=> control_6,
-			output	=> negative_out
-		);
-    
 	-- SUB connections (opcode 7) --------------------
 
 	sub_component: entity  work.SUB_Component
 		port map (
-			borrow_in	=> carry_in,
+			carry_in	=> carry_in,
 			input_1		=> input_1,
 			input_2		=> input_2,
 			output		=> sub_output,
-			borrow_out	=> sub_negative_out
+			carry_out	=> internal_carry_out
 		);
 
 	sub_tristate: entity  work.Eight_Bit_Tristate_Buffer 
@@ -282,16 +229,9 @@ begin
 
 	sub_one_bit_tristate_carry_out: entity  work.One_Bit_Tristate_Buffer  
 		port map (
-			input	=> '0',
+			input	=> internal_carry_out,
 			enable	=> control_7,
 			output	=> carry_out
 		);
 
-	sub_one_bit_tristate_negative_out: entity  work.One_Bit_Tristate_Buffer  
-		port map (
-			input	=> sub_negative_out,
-			enable	=> control_7,
-			output	=> negative_out
-		);
-    
 end architecture Behavioral;

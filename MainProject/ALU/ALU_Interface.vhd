@@ -15,7 +15,6 @@ entity  ALU_Interface is
 	Input_Operand_1				: in std_logic_vector(7 downto 0);
         Input_Operand_2				: in std_logic_vector(7 downto 0);
 	Input_Carry				: in std_logic;
-	Input_Negative				: in std_logic;
 	
 	-- Enable Controls
 	Enable_Operand_1_Temp_Storage		: in std_logic;
@@ -26,13 +25,11 @@ entity  ALU_Interface is
 	-- Other Control Signals
 
 	Control_Clear_Carry			: in std_logic;
-	Control_Clear_Negative			: in std_logic;
 	Control_Clear_Zero			: in std_logic;
 
 	-- Final Outputs
 	Output_Final				: out std_logic_vector(7 downto 0);
 	Output_From_Carry_Flag			: out std_logic;
-	Output_From_Negative_Flag		: out std_logic;
 	Output_From_Zero_Flag			: out std_logic
     );
 end entity  ALU_Interface;
@@ -41,15 +38,12 @@ architecture Behavioral of ALU_Interface is
    signal Internal_Temp_Operand_1_Storage_Output	: std_logic_vector(7 downto 0);
 
    signal Internal_Input_To_Carry_Flag		: std_logic;
-   signal Internal_Input_To_Negative_Flag	: std_logic;
    signal Internal_Input_To_Zero_Flag   	: std_logic;
 
    signal Internal_Output_From_Carry_Flag	: std_logic;
-   signal Internal_Output_From_Negative_Flag	: std_logic;
    signal Internal_Output_From_Zero_Flag   	: std_logic;
 
    signal Internal_Carry_Out_From_Op		: std_logic;
-   signal Internal_Negative_Out_From_Op		: std_logic;
    signal Internal_Output_From_Zero_Check	: std_logic;
 
    signal Internal_Output_From_ALU		: std_logic_vector(7 downto 0);
@@ -77,20 +71,6 @@ architecture Behavioral of ALU_Interface is
 			Clock			=> Clock,
 			output			=> Internal_Output_From_Carry_Flag
 		);
-
-	-- negative flag is set by the result of an operation (internal_negative_out)
-	-- but if the clear_negative_flag_control bit is set, this overrides it and sets the negative flag to zero. 
-	Internal_Input_To_Negative_Flag <= not Control_Clear_Negative and Internal_Negative_Out_From_Op;
-
-	Negative_Flag		: entity work.Edge_Triggered_Flip_Flop_RTL
-		port map (
-			Data_Input		=> Internal_Input_To_Negative_Flag,
-			-- flags should be loaded when operation takes place
-			Input_Enable		=> Enable_Flags_Input,
-			Clock			=> Clock,
-			output			=> Internal_Output_From_Negative_Flag
-		);
-	
 	
 	ALU			: entity work.ALU
 		port map (
@@ -101,12 +81,9 @@ architecture Behavioral of ALU_Interface is
 			input_2			=> Input_Operand_2,
 			-- carry in is the result of the previous carry out
 			carry_in		=> Internal_Output_From_Carry_Flag,
-			-- negative in is the result of the previous negative out
-			negative_in		=> Internal_Output_From_Negative_Flag,
-	
+		
 			output			=> Internal_Output_From_ALU,
-			carry_out		=> Internal_Carry_Out_From_Op,
-			negative_out		=> Internal_Negative_Out_From_Op
+			carry_out		=> Internal_Carry_Out_From_Op
         	);
 
 	-- Load result of operation, ready for Final Output
@@ -140,7 +117,6 @@ architecture Behavioral of ALU_Interface is
 		);
 	
 	Output_From_Carry_Flag			<= Internal_Output_From_Carry_Flag;
-	Output_From_Negative_Flag		<= Internal_Output_From_Negative_Flag;
 	Output_From_Zero_Flag			<= Internal_Output_From_Zero_Flag;
 	Output_Final				<= Internal_Output_From_Result_Register;
 

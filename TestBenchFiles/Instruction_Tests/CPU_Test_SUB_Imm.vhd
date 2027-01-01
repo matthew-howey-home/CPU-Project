@@ -145,7 +145,7 @@ begin
 		Clock_Test	<= '1';
 		wait for 10 ns;
 
-		report "Running tests for Result of 47 SUB 47  = 00 in the accumulator";
+		report "Running tests for Result of 48 SUB 47 borrow in 1  = 00 in the accumulator"; -- carry flag is zero so borrow in is 1
 		assert A_Reg_External_Output_Test = "00000000"	report "Test: A_Reg_External_Output_Test should equal 00000000" severity error;
 
 		wait;
@@ -160,12 +160,12 @@ begin
         	if Memory_Read_Enable_Test = '1' and Memory_Address_Low_Test = "00000000" and Memory_Address_High_Test = "00000000" then
             		Memory_Data_In_Test <= "00010001"; -- LDA #
 		elsif Memory_Read_Enable_Test = '1' and Memory_Address_Low_Test = "00000001" and Memory_Address_High_Test = "00000000" then
-			Memory_Data_In_Test <= "01000111"; -- #x47
+			Memory_Data_In_Test <= "01000111"; -- #x48
 		-- now give SUB instruction with value of second operand
 		elsif Memory_Read_Enable_Test = '1' and Memory_Address_Low_Test = "00000010" and Memory_Address_High_Test = "00000000" then
 			Memory_Data_In_Test <= "11110000"; -- SUB #
 		elsif Memory_Read_Enable_Test = '1' and Memory_Address_Low_Test = "00000011" and Memory_Address_High_Test = "00000000" then
-			Memory_Data_In_Test <= "01000111"; -- #x47
+			Memory_Data_In_Test <= "01000110"; -- #x47
         	else
             		Memory_Data_In_Test <= "ZZZZZZZZ";  -- Default data value when the condition is not met
         	end if;

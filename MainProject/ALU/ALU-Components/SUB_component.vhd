@@ -6,23 +6,21 @@ entity SUB_component is
     -- Inputs
     input_1	: in std_logic_vector(7 downto 0);
     input_2	: in std_logic_vector(7 downto 0); 
-    borrow_in	: in std_logic;
+    carry_in	: in std_logic;
     
     -- Outputs
     output 	: out std_logic_vector(7 downto 0);  
-    borrow_out	: out std_logic
+    carry_out	: out std_logic
   );
 end entity SUB_component;
 
 architecture Behavioral of SUB_component is
   signal output_internal	: std_logic_vector(7 downto 0);
   signal not_input_2		: std_logic_vector(7 downto 0);
-  signal not_borrow_in		: std_logic;
   signal carry_out_internal	: std_logic_vector(8 downto 0);
 
 begin
   not_input_2	<= not input_2;
-  not_borrow_in <= not borrow_in;
 
   -- output_internaltractor
   FA_0: entity work.One_Bit_Adder
@@ -30,7 +28,7 @@ begin
 		-- into One_Bit_Adder
 		input_1		=> input_1(0),
 		input_2		=> not_input_2(0),
-		carry_in	=> not_borrow_in,
+		carry_in	=> carry_in,
 		-- out of One_Bit_Adder
 		output		=> output_internal(0),
 		carry_out	=> carry_out_internal(1)
@@ -105,7 +103,7 @@ begin
   FA_7: entity work.One_Bit_Adder
 	port map (
 		-- into One_Bit_Adder
-		input_1		=> input_1( 7),
+		input_1		=> input_1(7),
 		input_2		=> not_input_2(7),
 		carry_in	=> carry_out_internal(7),
 		-- out of One_Bit_Adder
@@ -114,6 +112,6 @@ begin
 	);
 
   output 	<= output_internal;
-  borrow_out	<= not carry_out_internal(8);
+  carry_out	<= carry_out_internal(8);
 end architecture Behavioral;
 

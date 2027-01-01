@@ -82,7 +82,6 @@ architecture Behavioral of CPU is
 
 	signal Carry_Flag			: std_logic;
 	signal Negative_Flag			: std_logic;
-	signal Zero_Flag			: std_logic;
 
 begin
 	FSM_Register_Initial_State 	<= "00000000";
@@ -123,8 +122,7 @@ begin
 			ALU_Enable_Final_Output			=> Control_Bus(24),
 			ALU_Enable_Flags_Input			=> Control_Bus(25),
 			ALU_Control_Clear_Carry			=> Control_Bus(26),
-			ALU_Control_Clear_Negative		=> Control_Bus(27),
-			ALU_Control_Clear_Zero			=> Control_Bus(28)
+			ALU_Control_Clear_Zero			=> Control_Bus(27)
         	);
 
 	-- ALU
@@ -151,7 +149,6 @@ begin
 			Input_Operand_1				=> Data_Bus,
         		Input_Operand_2				=> Data_Bus,
 			Input_Carry				=> ALU_Input_Carry,
-			Input_Negative				=> ALU_Input_Negative,
 	
 			-- Enable Controls
 			Enable_Operand_1_Temp_Storage		=> Enable_Operand_1_Temp_Storage,
@@ -161,14 +158,11 @@ begin
 	
 			-- Other Control Signals
 			Control_Clear_Carry			=> ALU_Control_Clear_Carry,
-			Control_Clear_Negative			=> ALU_Control_Clear_Negative,
 			Control_Clear_Zero			=> ALU_Control_Clear_Zero,
 
 			-- Final Outputs
 			Output_Final				=> Data_Bus,
-			Output_From_Carry_Flag			=> Carry_Flag,
-			Output_From_Negative_Flag		=> Negative_Flag,
-			Output_From_Zero_Flag			=> Zero_Flag
+			Output_From_Carry_Flag			=> Carry_Flag
 		);
 
 

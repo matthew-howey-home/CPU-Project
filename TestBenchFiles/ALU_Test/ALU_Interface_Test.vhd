@@ -21,7 +21,6 @@ architecture Behavioral of ALU_Interface_Test is
 		Input_Operand_1				: in std_logic_vector(7 downto 0);
         	Input_Operand_2				: in std_logic_vector(7 downto 0);
 		Input_Carry				: in std_logic;
-		Input_Negative				: in std_logic;
 		
 		-- Enable Controls
 		Enable_Operand_1_Temp_Storage		: in std_logic;
@@ -31,13 +30,11 @@ architecture Behavioral of ALU_Interface_Test is
 	
 		-- Other Control Signals
 		Control_Clear_Carry			: in std_logic;
-		Control_Clear_Negative			: in std_logic;
 		Control_Clear_Zero			: in std_logic;
 
 		-- Final Outputs
 		Output_Final				: out std_logic_vector(7 downto 0);
 		Output_From_Carry_Flag			: out std_logic;
-		Output_From_Negative_Flag		: out std_logic;
 		Output_From_Zero_Flag			: out std_logic
     	);
     end component ALU_Interface;
@@ -50,7 +47,6 @@ architecture Behavioral of ALU_Interface_Test is
 	signal Input_Operand_1_Test			: std_logic_vector(7 downto 0);
     	signal Input_Operand_2_Test			: std_logic_vector(7 downto 0);
 	signal Input_Carry_Test				: std_logic;
-	signal Input_Negative_Test			: std_logic;
 	
 	-- Enable Controls
 	signal Enable_Operand_1_Temp_Storage_Test	: std_logic;
@@ -60,13 +56,11 @@ architecture Behavioral of ALU_Interface_Test is
 	
 	-- Other Control Signals
 	signal Control_Clear_Carry_Test			: std_logic;
-	signal Control_Clear_Negative_Test		: std_logic;
 	signal Control_Clear_Zero_Test			: std_logic;
 
 	-- Final Outputs
 	signal Output_Final_Test			: std_logic_vector(7 downto 0);
 	signal Output_From_Carry_Flag_Test		: std_logic;
-	signal Output_From_Negative_Flag_Test		: std_logic;
 	signal Output_From_Zero_Flag_Test		: std_logic;
 
 
@@ -87,7 +81,6 @@ begin
 		Input_Operand_1				=> Input_Operand_1_Test,
         	Input_Operand_2				=> Input_Operand_2_Test,
 		Input_Carry				=> Input_Carry_Test,
-		Input_Negative				=> Input_Negative_Test,
 	
 		-- Enable Controls
 		Enable_Operand_1_Temp_Storage		=> Enable_Operand_1_Temp_Storage_Test,
@@ -97,13 +90,11 @@ begin
 	
 		-- Other Control Signals
 		Control_Clear_Carry			=> Control_Clear_Carry_Test,
-		Control_Clear_Negative			=> Control_Clear_Negative_Test,
 		Control_Clear_Zero			=> Control_Clear_Zero_Test,
 
 		-- Final Outputs
 		Output_Final				=> Output_Final_Test,
 		Output_From_Carry_Flag			=> Output_From_Carry_Flag_Test,
-		Output_From_Negative_Flag		=> Output_From_Negative_Flag_Test,
 		Output_From_Zero_Flag			=> Output_From_Zero_Flag_Test
     	);
 
@@ -118,7 +109,6 @@ begin
 
 	-- Set controls to zero
 	Control_Clear_Carry_Test	<= '0';
-	Control_Clear_Negative_Test 	<= '0';
 	Control_Clear_Zero_Test 	<= '0';
 
 	-- ################## Operation 1 - ##################
@@ -235,11 +225,11 @@ begin
 	Enable_Flags_Input_Test	 <= '0';
 
 	-- ################## Operation 4 ########################
-	report "Starting Operation 4: SUB 11101010 from 11101010";
+	report "Starting Operation 4: SUB 11101010 from 11101011 and borrow in 1"; -- carry flag = 0 means borrow in is 1 
 
 	report "Load Temp Input Reg with first operand";
 	Clock_Test 				<= '0';
-	Input_Operand_1_Test			<= "11101010";
+	Input_Operand_1_Test			<= "11101011";
 	Enable_Operand_1_Temp_Storage_Test	<= '1';
 	wait for 10 ns;
 	Clock_Test <= '1';
@@ -270,7 +260,7 @@ begin
 	Enable_Output_Final_Test <= '1';
 	wait for 10 ns;
 	
-	report "Running Test 2: SUB 11101010 from 11101010";
+	report "Running Test 2: SUB 11101010 from 11101011 with borrow in 1";
 	assert Output_Final_Test = "00000000" report "Test 2: Output_Final_Test should equal 00000000" severity error;
 	assert Output_From_Zero_Flag_Test = '1' report "Test 2: Output_From_Zero_Flag_Test should equal 1" severity error;
 
@@ -281,6 +271,7 @@ begin
 	Enable_Output_Final_Test 	<= '0';
 
 	assert Output_From_Zero_Flag_Test = '1' report "Test 2: Output_From_Zero_Flag_Test should persist as 1" severity error;
+	assert Output_From_Carry_Flag_Test = '1' report "Test 2: Output_From_Carry_Flag_Test should persist as 1" severity error; -- no borrow out
 
 
 	wait;
